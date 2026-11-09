@@ -1,5 +1,6 @@
 package com.example.colabturismo.controller;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.widget.Toast;
 
@@ -39,8 +40,18 @@ public class CatalogoActivity extends AppCompatActivity {
 
         LugarAdapter adapter = new LugarAdapter(lugares, lugar -> {
 
-            Toast.makeText(this, lugar.getNombre(),
-                    Toast.LENGTH_SHORT).show();
+            Intent intent = new Intent(
+                    CatalogoActivity.this,
+                    DetalleLugarActivity.class
+            );
+
+            intent.putExtra("nombre", lugar.getNombre());
+            intent.putExtra("descripcion", lugar.getDescripcion());
+            intent.putExtra("direccion", lugar.getDireccion());
+            intent.putExtra("categoria", lugar.getCategoria());
+            intent.putExtra("horario", lugar.getHorario());
+
+            startActivity(intent);
 
         });
 

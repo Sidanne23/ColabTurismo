@@ -1,6 +1,7 @@
 package com.example.colabturismo.controller;
 
 import android.os.Bundle;
+import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
@@ -22,5 +23,25 @@ public class DetalleLugarActivity extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
+
+        TextView tvNombre = findViewById(R.id.tvDetalleNombre);
+        TextView tvDescripcion = findViewById(R.id.tvDetalleDescripcion);
+        TextView tvDireccion = findViewById(R.id.tvDetalleDireccion);
+        TextView tvCategoria = findViewById(R.id.tvDetalleCategoria);
+        TextView tvHorario = findViewById(R.id.tvDetalleHorario);
+
+
+        String nombre = getIntent().getStringExtra("nombre");
+        String descripcion = getIntent().getStringExtra("descripcion");
+        String direccion = getIntent().getStringExtra("direccion");
+        String categoria = getIntent().getStringExtra("categoria");
+        String horario = getIntent().getStringExtra("horario");
+
+        tvNombre.setText(nombre);
+        tvDescripcion.setText(descripcion);
+        tvDireccion.setText(direccion);
+        tvCategoria.setText(categoria);
+        tvHorario.setText(horario);
+
     }
 }
