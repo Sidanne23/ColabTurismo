@@ -1,14 +1,22 @@
 package com.example.colabturismo.controller;
 
 import android.os.Bundle;
+import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.colabturismo.R;
+import com.example.colabturismo.model.LugarDatos;
+import com.example.colabturismo.model.LugarTuristico;
+import com.example.colabturismo.view.LugarAdapter;
+
+import java.util.List;
 
 public class CatalogoActivity extends AppCompatActivity {
 
@@ -22,5 +30,23 @@ public class CatalogoActivity extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
+
+        List<LugarTuristico> lugares = LugarDatos.obtenerLugares();
+
+        RecyclerView rvLugares = findViewById(R.id.rvLugares);
+
+        rvLugares.setLayoutManager(new LinearLayoutManager(this));
+
+        LugarAdapter adapter = new LugarAdapter(lugares, lugar -> {
+
+            Toast.makeText(this, lugar.getNombre(),
+                    Toast.LENGTH_SHORT).show();
+
+        });
+
+        rvLugares.setAdapter(adapter);
+    }
+
+
     }
 }
