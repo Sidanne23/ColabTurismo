@@ -47,6 +47,4 @@ public class CatalogoActivity extends AppCompatActivity {
         rvLugares.setAdapter(adapter);
     }
 
-
-    }
 }
