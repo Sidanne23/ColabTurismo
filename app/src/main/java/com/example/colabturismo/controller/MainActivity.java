@@ -5,6 +5,7 @@ import android.os.Bundle;
 import android.view.Menu;
 import android.view.MenuInflater;
 import android.view.MenuItem;
+import android.widget.Button;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
@@ -18,6 +19,7 @@ import androidx.core.view.WindowInsetsCompat;
 import com.example.colabturismo.R;
 
 public class MainActivity extends AppCompatActivity {
+    Button btnRegistrarLugar;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -33,6 +35,13 @@ public class MainActivity extends AppCompatActivity {
         Toolbar toolbar = findViewById(R.id.mitoolbar);
         toolbar.setTitle("");
         setSupportActionBar(toolbar);
+
+        btnRegistrarLugar = findViewById(R.id.btnRegistrarLugar);
+
+        btnRegistrarLugar.setOnClickListener(v -> {
+            Intent i = new Intent(MainActivity.this, ProponerLugarActivity.class);
+            startActivity(i);
+        });
     }
 
     @Override
