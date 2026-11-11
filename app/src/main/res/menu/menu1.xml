@@ -4,6 +4,10 @@
     <item
         android:id="@+id/action_Show"
         android:title="Lugares"
-        app:showAsAction="always"/>
+        app:showAsAction="never"/>
+    <item
+        android:id="@+id/registro"
+        android:title="Registrar"
+        app:showAsAction="never"/>
 
 </menu>
