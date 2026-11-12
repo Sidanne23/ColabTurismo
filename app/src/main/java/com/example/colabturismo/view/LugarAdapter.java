@@ -3,6 +3,7 @@ package com.example.colabturismo.view;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -27,12 +28,14 @@ public class LugarAdapter extends RecyclerView.Adapter<LugarAdapter.ViewHolder> 
     public static class ViewHolder extends RecyclerView.ViewHolder {
 
         TextView tvNombreLugar, tvCategoriaLugar;
+        ImageView ivLugar;
 
         public ViewHolder(View itemView) {
             super(itemView);
 
             tvNombreLugar = itemView.findViewById(R.id.tvNombreLugar);
             tvCategoriaLugar = itemView.findViewById(R.id.tvCategoriaLugar);
+            ivLugar = itemView.findViewById(R.id.ivLugar);
         }
     }
 
@@ -54,6 +57,7 @@ public class LugarAdapter extends RecyclerView.Adapter<LugarAdapter.ViewHolder> 
 
         holder.tvNombreLugar.setText(lugar.getNombre());
         holder.tvCategoriaLugar.setText(lugar.getCategoria());
+        holder.ivLugar.setImageResource(lugar.getImagen());
 
         holder.itemView.setOnClickListener(v -> {
             listener.onItemClick(lugar);

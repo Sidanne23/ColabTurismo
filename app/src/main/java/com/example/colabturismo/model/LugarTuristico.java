@@ -6,13 +6,16 @@ public class LugarTuristico {
     private String direccion;
     private String categoria;
     private String horario;
+    private int imagen;
 
-    public LugarTuristico(String nombre, String descripcion, String direccion, String categoria, String horario) {
+    public LugarTuristico(String nombre, String descripcion, String direccion, String categoria, String horario, int imagen) {
         this.nombre = nombre;
         this.descripcion = descripcion;
         this.direccion = direccion;
         this.categoria = categoria;
         this.horario = horario;
+        this.imagen = imagen;
+
     }
 
     public String getNombre() {
@@ -33,5 +36,8 @@ public class LugarTuristico {
 
     public String getHorario() {
         return horario;
+    }
+    public int getImagen() {
+        return imagen;
     }
 }

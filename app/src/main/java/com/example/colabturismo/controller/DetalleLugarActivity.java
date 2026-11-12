@@ -1,6 +1,7 @@
 package com.example.colabturismo.controller;
 
 import android.os.Bundle;
+import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -12,7 +13,8 @@ import androidx.core.view.WindowInsetsCompat;
 import com.example.colabturismo.R;
 
 public class DetalleLugarActivity extends AppCompatActivity {
-
+    TextView tvNombre, tvDescripcion, tvDireccion, tvCategoria, tvHorario;
+    ImageView ivLugar;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -24,11 +26,12 @@ public class DetalleLugarActivity extends AppCompatActivity {
             return insets;
         });
 
-        TextView tvNombre = findViewById(R.id.tvDetalleNombre);
-        TextView tvDescripcion = findViewById(R.id.tvDetalleDescripcion);
-        TextView tvDireccion = findViewById(R.id.tvDetalleDireccion);
-        TextView tvCategoria = findViewById(R.id.tvDetalleCategoria);
-        TextView tvHorario = findViewById(R.id.tvDetalleHorario);
+        tvNombre = findViewById(R.id.tvDetalleNombre);
+        tvDescripcion = findViewById(R.id.tvDetalleDescripcion);
+        tvDireccion = findViewById(R.id.tvDetalleDireccion);
+        tvCategoria = findViewById(R.id.tvDetalleCategoria);
+        tvHorario = findViewById(R.id.tvDetalleHorario);
+        ivLugar = findViewById(R.id.ivDetalleLugar);
 
 
         String nombre = getIntent().getStringExtra("nombre");
@@ -36,12 +39,14 @@ public class DetalleLugarActivity extends AppCompatActivity {
         String direccion = getIntent().getStringExtra("direccion");
         String categoria = getIntent().getStringExtra("categoria");
         String horario = getIntent().getStringExtra("horario");
+        int imagen = getIntent().getIntExtra("imagen", 0);
 
         tvNombre.setText(nombre);
         tvDescripcion.setText(descripcion);
         tvDireccion.setText(direccion);
         tvCategoria.setText(categoria);
         tvHorario.setText(horario);
+        ivLugar.setImageResource(imagen);
 
     }
 }

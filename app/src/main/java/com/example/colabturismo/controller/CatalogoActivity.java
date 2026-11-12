@@ -50,6 +50,7 @@ public class CatalogoActivity extends AppCompatActivity {
             intent.putExtra("direccion", lugar.getDireccion());
             intent.putExtra("categoria", lugar.getCategoria());
             intent.putExtra("horario", lugar.getHorario());
+            intent.putExtra("imagen", lugar.getImagen());
 
             startActivity(intent);
 
