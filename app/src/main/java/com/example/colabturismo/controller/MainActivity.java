@@ -65,6 +65,13 @@ public class MainActivity extends AppCompatActivity {
             );
             startActivity(intent);
         }
+        else if (item.getItemId() == R.id.IniciarSesion) {
+            Intent intent = new Intent(
+                    MainActivity.this,
+                    LoginActivity.class
+            );
+            startActivity(intent);
+        }
 
         return super.onOptionsItemSelected(item);
     }
