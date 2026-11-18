@@ -2,6 +2,11 @@ package com.example.colabturismo.controller;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.view.View;
+import android.widget.AdapterView;
+import android.widget.ArrayAdapter;
+import android.widget.Spinner;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -17,10 +22,17 @@ import com.example.colabturismo.model.LugarDatos;
 import com.example.colabturismo.model.LugarTuristico;
 import com.example.colabturismo.view.LugarAdapter;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class CatalogoActivity extends AppCompatActivity {
+    private List<LugarTuristico> todosLosLugares;
 
+    private final List<LugarTuristico> lugaresFiltrados =
+            new ArrayList<>();
+
+    private LugarAdapter adapter;
+    private TextView tvResultados;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -32,13 +44,17 @@ public class CatalogoActivity extends AppCompatActivity {
             return insets;
         });
 
-        List<LugarTuristico> lugares = LugarDatos.obtenerLugares();
+        todosLosLugares = LugarDatos.obtenerLugares();
+
+        Spinner spFiltroCategoria = findViewById(R.id.spFiltroCategoria);
+
+        tvResultados = findViewById(R.id.tvResultados);
 
         RecyclerView rvLugares = findViewById(R.id.rvLugares);
 
         rvLugares.setLayoutManager(new LinearLayoutManager(this));
 
-        LugarAdapter adapter = new LugarAdapter(lugares, lugar -> {
+        adapter = new LugarAdapter(lugaresFiltrados, lugar -> {
 
             Intent intent = new Intent(
                     CatalogoActivity.this,
@@ -57,6 +73,61 @@ public class CatalogoActivity extends AppCompatActivity {
         });
 
         rvLugares.setAdapter(adapter);
+        String[] categorias = {
+                "Todos",
+                "Cultural",
+                "Gastronómico",
+                "Natural"
+        };
+        ArrayAdapter<String> adapterCategorias = new ArrayAdapter<>(
+                this,
+                android.R.layout.simple_spinner_item,
+                categorias
+        );
+        adapterCategorias.setDropDownViewResource(
+                android.R.layout.simple_spinner_dropdown_item
+        );
+
+        spFiltroCategoria.setAdapter(adapterCategorias);
+
+        spFiltroCategoria.setOnItemSelectedListener(
+                new AdapterView.OnItemSelectedListener() {
+                    @Override
+                    public void onItemSelected(
+                            AdapterView<?> parent, View view, int position, long id
+                    ) {
+                        String categoria = categorias[position];
+                        filtrarCategoria(categoria);
+                    }
+                    @Override
+                    public void onNothingSelected(AdapterView<?> parent) {
+                    }
+                }
+        );
+
+        filtrarCategoria("Todos");
+
+    }
+
+    private void filtrarCategoria(String categoria) {
+
+        lugaresFiltrados.clear();
+        for (LugarTuristico lugar : todosLosLugares) {
+
+            if (categoria.equals("Todos")
+                    || categoria.equalsIgnoreCase(lugar.getCategoria())) {
+
+                lugaresFiltrados.add(lugar);
+            }
+        }
+        adapter.notifyDataSetChanged();
+        if (lugaresFiltrados.isEmpty()) {
+            tvResultados.setText("No hay lugares en esta categoría.");
+        } else {
+            tvResultados.setText(
+                    "Lugares encontrados: " + lugaresFiltrados.size()
+            );
+        }
     }
 
 }

@@ -18,6 +18,7 @@ public class LugarTuristico {
 
     }
 
+
     public String getNombre() {
         return nombre;
     }
