@@ -19,7 +19,7 @@ import androidx.core.view.WindowInsetsCompat;
 import com.example.colabturismo.R;
 
 public class MainActivity extends AppCompatActivity {
-    Button btnRegistrarLugar;
+    Button btnRegistrarLugar, btnResena, btnListarResenas;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -38,10 +38,27 @@ public class MainActivity extends AppCompatActivity {
 
         btnRegistrarLugar = findViewById(R.id.btnRegistrarLugar);
 
+        btnResena = findViewById(R.id.btnResena);
+
+        btnListarResenas = findViewById(R.id.btnListarResenas);
+
         btnRegistrarLugar.setOnClickListener(v -> {
             Intent i = new Intent(MainActivity.this, ProponerLugarActivity.class);
             startActivity(i);
         });
+
+        btnResena.setOnClickListener(v -> {
+            Intent intent = new Intent(MainActivity.this, ResenaActivity.class
+            );
+            startActivity(intent);
+        });
+
+        /*btnListarResenas.setOnClickListener(v -> {
+            Intent intent = new Intent(MainActivity.this, ListarResenasActivity.class
+            );
+            startActivity(intent);
+        });
+         */
     }
 
     @Override

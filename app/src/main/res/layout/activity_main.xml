@@ -13,17 +13,46 @@
 
     <Button
         android:id="@+id/btnRegistrarLugar"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
+        android:layout_width="344dp"
+        android:layout_height="42dp"
         android:layout_marginStart="133dp"
-        android:layout_marginTop="112dp"
+        android:layout_marginTop="120dp"
         android:layout_marginEnd="133dp"
+        android:backgroundTint="@color/skyblue"
         android:text="Registrar Lugar"
         android:textColor="@color/black"
-        android:backgroundTint="@color/skyblue"
         app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.521"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
+
+    <Button
+        android:id="@+id/btnResena"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="32dp"
+        android:layout_marginTop="16dp"
+        android:layout_marginEnd="32dp"
+        android:text="Reseña"
+        android:backgroundTint="@color/skyblue"
+        android:textColor="@color/black"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/btnRegistrarLugar" />
+
+    <Button
+        android:id="@+id/btnListarResenas"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="32dp"
+        android:layout_marginTop="12dp"
+        android:layout_marginEnd="32dp"
+        android:text="Listar reseñas"
+        android:backgroundTint="@color/skyblue"
+        android:textColor="@color/black"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/btnResena" />
 
 
 </androidx.constraintlayout.widget.ConstraintLayout>

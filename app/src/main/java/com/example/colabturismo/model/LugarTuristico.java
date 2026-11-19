@@ -53,4 +53,7 @@ public class LugarTuristico {
     public int getImagen() {
         return imagen;
     }
+
+    public String toString() {return nombre;}
 }
+
