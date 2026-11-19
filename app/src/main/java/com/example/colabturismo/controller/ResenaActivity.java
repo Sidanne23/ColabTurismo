@@ -130,8 +130,11 @@ public class ResenaActivity extends AppCompatActivity {
         String recomendacion =
                 etRecomendacion.getText().toString().trim();
         if (comentario.isEmpty()) {
-            etComentario.setError("Escribe tu reseña");
-            etComentario.requestFocus();
+            Toast.makeText(
+                    this,
+                    "Escribe tu reseña",
+                    Toast.LENGTH_SHORT
+            ).show();
             return;
         }
 
