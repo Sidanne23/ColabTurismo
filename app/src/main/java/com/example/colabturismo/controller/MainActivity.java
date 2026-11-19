@@ -53,12 +53,12 @@ public class MainActivity extends AppCompatActivity {
             startActivity(intent);
         });
 
-        /*btnListarResenas.setOnClickListener(v -> {
+        btnListarResenas.setOnClickListener(v -> {
             Intent intent = new Intent(MainActivity.this, ListarResenasActivity.class
             );
             startActivity(intent);
         });
-         */
+
     }
 
     @Override
