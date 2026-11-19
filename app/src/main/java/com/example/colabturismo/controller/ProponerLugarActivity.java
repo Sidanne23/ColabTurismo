@@ -15,8 +15,13 @@ import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 import com.example.colabturismo.R;
+import com.example.colabturismo.model.AppDatabase;
+import com.example.colabturismo.model.LugarDao;
+import com.example.colabturismo.model.LugarTuristico;
 
 import java.util.ArrayList;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
 public class ProponerLugarActivity extends AppCompatActivity {
 
@@ -24,6 +29,9 @@ public class ProponerLugarActivity extends AppCompatActivity {
     Spinner spCategoria;
     CheckBox cbConfirmar;
     Button btnProponer;
+
+    private LugarDao lugarDao;
+    private final ExecutorService executor = Executors.newSingleThreadExecutor();
 
 
     @Override
@@ -46,6 +54,8 @@ public class ProponerLugarActivity extends AppCompatActivity {
         cbConfirmar = findViewById(R.id.cbConfirmar);
         btnProponer = findViewById(R.id.btnProponer);
 
+        lugarDao = AppDatabase.getInstance(this).lugarDao();
+
         ArrayList<String> categorias = new ArrayList<>();
 
         categorias.add("Cultural");
@@ -64,14 +74,82 @@ public class ProponerLugarActivity extends AppCompatActivity {
 
         spCategoria.setAdapter(adapter);
 
-        btnProponer.setOnClickListener(v -> {
+        btnProponer.setOnClickListener(v -> guardarLugar());
+    }
+    private void guardarLugar() {
 
+        String nombre = etNombre.getText().toString().trim();
+        String descripcion = etDescripcion.getText().toString().trim();
+        String direccion = etDireccion.getText().toString().trim();
+        String horario = etHorario.getText().toString().trim();
+        String categoria = spCategoria.getSelectedItem().toString();
+
+        if (nombre.isEmpty() || descripcion.isEmpty() || direccion.isEmpty() || horario.isEmpty()) {
             Toast.makeText(
                     this,
-                    "Propuesta enviada",
+                    "Completa todos los campos",
                     Toast.LENGTH_SHORT
             ).show();
 
+            return;
+        }
+
+        if (!cbConfirmar.isChecked()) {
+
+            Toast.makeText(
+                    this,
+                    "Debes confirmar los datos",
+                    Toast.LENGTH_SHORT
+            ).show();
+
+            return;
+        }
+
+        LugarTuristico lugar = new LugarTuristico(
+                nombre,
+                descripcion,
+                direccion,
+                categoria,
+                horario,
+                android.R.drawable.ic_menu_mapmode
+        );
+
+        btnProponer.setEnabled(false);
+        executor.execute(() -> {
+
+            try {
+                lugarDao.insertar(lugar);
+                runOnUiThread(() -> {
+                    if (isFinishing() || isDestroyed()) {
+                        return;
+                    }
+                    Toast.makeText(
+                            ProponerLugarActivity.this,
+                            "Lugar guardado correctamente",
+                            Toast.LENGTH_SHORT
+                    ).show();
+                    finish();
+                });
+
+            } catch (Exception e) {
+                runOnUiThread(() -> {
+                    if (isFinishing() || isDestroyed()) {
+                        return;
+                    }
+                    btnProponer.setEnabled(true);
+
+                    Toast.makeText(
+                            ProponerLugarActivity.this,
+                            "No se pudo guardar el lugar. Intenta nuevamente.",
+                            Toast.LENGTH_LONG
+                    ).show();
+                });
+            }
         });
+    }
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        executor.shutdown();
     }
 }
