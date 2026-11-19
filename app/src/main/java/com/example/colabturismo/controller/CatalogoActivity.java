@@ -18,15 +18,26 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.colabturismo.R;
+import com.example.colabturismo.model.AppDatabase;
+import com.example.colabturismo.model.LugarDao;
 import com.example.colabturismo.model.LugarDatos;
 import com.example.colabturismo.model.LugarTuristico;
 import com.example.colabturismo.view.LugarAdapter;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
 public class CatalogoActivity extends AppCompatActivity {
-    private List<LugarTuristico> todosLosLugares;
+    private List<LugarTuristico> todosLosLugares = new ArrayList<>();
+
+    private LugarDao lugarDao;
+
+    private String categoriaSeleccionada = "Todos";
+
+    private final ExecutorService executor =
+            Executors.newSingleThreadExecutor();
 
     private final List<LugarTuristico> lugaresFiltrados =
             new ArrayList<>();
@@ -44,7 +55,7 @@ public class CatalogoActivity extends AppCompatActivity {
             return insets;
         });
 
-        todosLosLugares = LugarDatos.obtenerLugares();
+        lugarDao = AppDatabase.getInstance(this).lugarDao();
 
         Spinner spFiltroCategoria = findViewById(R.id.spFiltroCategoria);
 
@@ -110,6 +121,9 @@ public class CatalogoActivity extends AppCompatActivity {
     }
 
     private void filtrarCategoria(String categoria) {
+        categoriaSeleccionada = categoria;
+
+        lugaresFiltrados.clear();
 
         lugaresFiltrados.clear();
         for (LugarTuristico lugar : todosLosLugares) {
@@ -128,6 +142,48 @@ public class CatalogoActivity extends AppCompatActivity {
                     "Lugares encontrados: " + lugaresFiltrados.size()
             );
         }
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        cargarLugares();
+    }
+
+    private void cargarLugares() {
+
+        tvResultados.setText("Cargando lugares...");
+
+        executor.execute(() -> {
+            try {
+                List<LugarTuristico> lista = lugarDao.listar();
+
+                runOnUiThread(() -> {
+                    if (isFinishing() || isDestroyed()) {
+                        return;
+                    }
+                    todosLosLugares = lista;
+                    filtrarCategoria(categoriaSeleccionada);
+                });
+
+            } catch (Exception e) {
+                runOnUiThread(() -> {
+                    if (isFinishing() || isDestroyed()) {
+                        return;
+                    }
+                    tvResultados.setText(
+                            "No se pudieron cargar los lugares. "
+                                    + "Vuelve a abrir el catálogo para reintentar."
+                    );
+                });
+            }
+        });
+    }
+
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        executor.shutdown();
     }
 
 }
