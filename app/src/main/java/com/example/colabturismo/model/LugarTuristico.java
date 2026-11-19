@@ -1,6 +1,12 @@
 package com.example.colabturismo.model;
 
+import androidx.room.Entity;
+import androidx.room.PrimaryKey;
+
+@Entity(tableName = "lugares_turisticos")
 public class LugarTuristico {
+    @PrimaryKey(autoGenerate = true)
+    private int id;
     private String nombre;
     private String descripcion;
     private String direccion;
@@ -18,7 +24,13 @@ public class LugarTuristico {
 
     }
 
+    public int getId() {
+        return id;
+    }
 
+    public void setId(int id) {
+        this.id = id;
+    }
     public String getNombre() {
         return nombre;
     }

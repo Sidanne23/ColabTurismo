@@ -41,4 +41,6 @@ dependencies {
     implementation("androidx.recyclerview:recyclerview:1.4.0")
     androidTestImplementation(libs.espresso.core)
     androidTestImplementation(libs.ext.junit)
+    implementation("androidx.room:room-runtime:2.8.5")
+    annotationProcessor("androidx.room:room-compiler:2.8.5")
 }
