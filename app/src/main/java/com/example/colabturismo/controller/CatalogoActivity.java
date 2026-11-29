@@ -82,6 +82,21 @@ public class CatalogoActivity extends AppCompatActivity {
             startActivity(intent);
 
         });
+        adapter.setOnCalificacionListener((lugar, puntuacion) -> {
+            executor.execute(() -> {
+                lugarDao.calificar(lugar.getId(), puntuacion);
+
+                runOnUiThread(() -> {
+                    lugar.setCalificacion(puntuacion);
+
+                    Toast.makeText(
+                            this,
+                            "Calificación guardada: " + puntuacion,
+                            Toast.LENGTH_SHORT
+                    ).show();
+                });
+            });
+        });
 
         rvLugares.setAdapter(adapter);
         String[] categorias = {

@@ -3,7 +3,10 @@ package com.example.colabturismo.view;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.AdapterView;
+import android.widget.ArrayAdapter;
 import android.widget.ImageView;
+import android.widget.Spinner;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -18,17 +21,30 @@ public class LugarAdapter extends RecyclerView.Adapter<LugarAdapter.ViewHolder> 
     private final List<LugarTuristico> lista;
     private final OnItemClickListener listener;
 
+    private OnCalificacionListener calificacionListener;
+
     public interface OnItemClickListener {
         void onItemClick(LugarTuristico lugarTuristico);
+    }
+
+    public interface OnCalificacionListener {
+        void onCalificar(LugarTuristico lugar, int puntuacion);
     }
     public LugarAdapter(List<LugarTuristico> lista, OnItemClickListener listener) {
         this.lista = lista;
         this.listener = listener;
     }
+    public void setOnCalificacionListener(
+            OnCalificacionListener listener
+    ) {
+        calificacionListener = listener;
+    }
+
     public static class ViewHolder extends RecyclerView.ViewHolder {
 
         TextView tvNombreLugar, tvCategoriaLugar;
         ImageView ivLugar;
+        Spinner spCalificacion;
 
         public ViewHolder(View itemView) {
             super(itemView);
@@ -36,7 +52,33 @@ public class LugarAdapter extends RecyclerView.Adapter<LugarAdapter.ViewHolder> 
             tvNombreLugar = itemView.findViewById(R.id.tvNombreLugar);
             tvCategoriaLugar = itemView.findViewById(R.id.tvCategoriaLugar);
             ivLugar = itemView.findViewById(R.id.ivLugar);
+
+            spCalificacion = itemView.findViewById(R.id.spCalificacion);
+
+            String[] opciones = {
+                    "Sin calificar",
+                    "1",
+                    "2",
+                    "3",
+                    "4",
+                    "5"
+            };
+
+            ArrayAdapter<String> adapter = new ArrayAdapter<>(
+                    itemView.getContext(),
+                    android.R.layout.simple_spinner_item,
+                    opciones
+            );
+
+            adapter.setDropDownViewResource(
+                    android.R.layout.simple_spinner_dropdown_item
+            );
+
+            spCalificacion.setAdapter(adapter);
         }
+
+
+
     }
 
     @NonNull
@@ -62,6 +104,43 @@ public class LugarAdapter extends RecyclerView.Adapter<LugarAdapter.ViewHolder> 
         holder.itemView.setOnClickListener(v -> {
             listener.onItemClick(lugar);
         });
+
+        holder.spCalificacion.setOnItemSelectedListener(null);
+        holder.spCalificacion.setSelection(lugar.getCalificacion());
+
+        holder.spCalificacion.setOnItemSelectedListener(
+                new AdapterView.OnItemSelectedListener() {
+
+                    @Override
+                    public void onItemSelected(
+                            AdapterView<?> parent,
+                            View view,
+                            int posicion,
+                            long id
+                    ) {
+                        if (posicion == 0) {
+                            holder.spCalificacion.setSelection(
+                                    lugar.getCalificacion()
+                            );
+                            return;
+                        }
+
+                        if (posicion != lugar.getCalificacion()
+                                && calificacionListener != null) {
+
+                            calificacionListener.onCalificar(
+                                    lugar,
+                                    posicion
+                            );
+                        }
+                    }
+
+                    @Override
+                    public void onNothingSelected(AdapterView<?> parent) {
+                    }
+                }
+        );
+
 
     }
 

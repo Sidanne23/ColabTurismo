@@ -21,6 +21,13 @@ public interface LugarDao {
             "WHERE categoria = :categoria ORDER BY nombre ASC")
     List<LugarTuristico> filtrarPorCategoria(String categoria);
 
+    @Query("UPDATE lugares_turisticos SET calificacion = :puntuacion " +
+            "WHERE id = :idLugar")
+    void calificar(int idLugar, int puntuacion);
+
+    @Query("UPDATE lugares_turisticos SET nombre = :nombre " +
+            "WHERE id = :idLugar")
+    int actualizarNombre(int idLugar, String nombre);
     @Update
     int actualizar(LugarTuristico lugar);
 

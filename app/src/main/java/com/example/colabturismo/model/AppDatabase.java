@@ -9,7 +9,7 @@ import androidx.room.RoomDatabase;
 import androidx.room.migration.Migration;
 import androidx.sqlite.db.SupportSQLiteDatabase;
 
-@Database(entities = {LugarTuristico.class, Resena.class}, version = 2, exportSchema = false)
+@Database(entities = {LugarTuristico.class, Resena.class}, version = 3, exportSchema = false)
 public abstract class AppDatabase extends RoomDatabase {
 
     private static AppDatabase instancia;
@@ -34,9 +34,23 @@ public abstract class AppDatabase extends RoomDatabase {
                                     "REFERENCES lugares_turisticos(id) " +
                                     "ON UPDATE NO ACTION ON DELETE CASCADE)"
                     );
+
                     db.execSQL(
                             "CREATE INDEX IF NOT EXISTS " +
                                     "index_resenas_idLugar ON resenas(idLugar)"
+                    );
+                }
+            };
+    private static final Migration MIGRATION_2_3 =
+            new Migration(2, 3) {
+
+                @Override
+                public void migrate(
+                        @NonNull SupportSQLiteDatabase db
+                ) {
+                    db.execSQL(
+                            "ALTER TABLE lugares_turisticos " +
+                                    "ADD COLUMN calificacion INTEGER NOT NULL DEFAULT 0"
                     );
                 }
             };
@@ -49,7 +63,7 @@ public abstract class AppDatabase extends RoomDatabase {
                     AppDatabase.class,
                     "colabturismo.db"
             )
-                    .addMigrations(MIGRATION_1_2)
+                    .addMigrations(MIGRATION_1_2, MIGRATION_2_3)
                     .build();
         }
         return instancia;
