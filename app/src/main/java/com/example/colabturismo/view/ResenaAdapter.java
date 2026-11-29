@@ -3,6 +3,7 @@ package com.example.colabturismo.view;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.Button;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -18,6 +19,17 @@ import java.util.List;
 public class ResenaAdapter extends RecyclerView.Adapter<ResenaAdapter.ViewHolder> {
     private final List<Resena> resenas = new ArrayList<>();
     private List<LugarTuristico> lugares = new ArrayList<>();
+
+    private OnResenaListener listener;
+
+    public interface OnResenaListener {
+        void onEditar(Resena resena);
+        void onEliminar(Resena resena);
+    }
+
+    public void setOnResenaListener(OnResenaListener listener) {
+        this.listener = listener;
+    }
 
     public void setLugares(List<LugarTuristico> lista) {
         lugares = lista;
@@ -73,6 +85,18 @@ public class ResenaAdapter extends RecyclerView.Adapter<ResenaAdapter.ViewHolder
                     "Recomendación: " + recomendacion
             );
         }
+
+        holder.btnEditarResena.setOnClickListener(v -> {
+            if (listener != null) {
+                listener.onEditar(resena);
+            }
+        });
+
+        holder.btnEliminarResena.setOnClickListener(v -> {
+            if (listener != null) {
+                listener.onEliminar(resena);
+            }
+        });
     }
 
     @Override
@@ -86,21 +110,16 @@ public class ResenaAdapter extends RecyclerView.Adapter<ResenaAdapter.ViewHolder
         TextView tvNombreLugarResena;
         TextView tvComentario;
         TextView tvRecomendacion;
+        Button btnEditarResena, btnEliminarResena;
 
         public ViewHolder(@NonNull View itemView) {
             super(itemView);
 
-            tvNombreLugarResena = itemView.findViewById(
-                    R.id.tvNombreLugarResena
-            );
-
-            tvComentario = itemView.findViewById(
-                    R.id.tvComentario
-            );
-
-            tvRecomendacion = itemView.findViewById(
-                    R.id.tvRecomendacion
-            );
+            tvNombreLugarResena = itemView.findViewById(R.id.tvNombreLugarResena);
+            tvComentario = itemView.findViewById(R.id.tvComentario);
+            tvRecomendacion = itemView.findViewById(R.id.tvRecomendacion);
+            btnEditarResena = itemView.findViewById(R.id.btnEditarResena);
+            btnEliminarResena = itemView.findViewById(R.id.btnEliminarResena);
         }
     }
 }

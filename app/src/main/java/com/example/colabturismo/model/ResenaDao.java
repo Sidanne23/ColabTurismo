@@ -1,8 +1,10 @@
 package com.example.colabturismo.model;
 
 import androidx.room.Dao;
+import androidx.room.Delete;
 import androidx.room.Insert;
 import androidx.room.Query;
+import androidx.room.Update;
 
 import java.util.List;
 
@@ -18,4 +20,10 @@ public interface ResenaDao {
     @Query("SELECT * FROM resenas WHERE idLugar = :idLugar " +
             "ORDER BY fecha DESC, id DESC")
     List<Resena> listarPorLugar(int idLugar);
+
+    @Update
+    int actualizar(Resena resena);
+
+    @Delete
+    int eliminar(Resena resena);
 }

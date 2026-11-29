@@ -33,6 +33,9 @@ public class ResenaActivity extends AppCompatActivity {
     LugarDao lugarDao;
     ResenaDao resenaDao;
 
+    int idResena;
+    int idLugarOriginal;
+
     private final ExecutorService executor =
             Executors.newSingleThreadExecutor();
     @Override
@@ -61,6 +64,21 @@ public class ResenaActivity extends AppCompatActivity {
         btnGuardarResena.setOnClickListener(
                 v -> guardarResena()
         );
+
+
+        idResena = getIntent().getIntExtra("id_resena", 0);
+        idLugarOriginal = getIntent().getIntExtra("id_lugar", 0);
+        if (idResena != 0) {
+            etComentario.setText(
+                    getIntent().getStringExtra("comentario")
+            );
+
+            etRecomendacion.setText(
+                    getIntent().getStringExtra("recomendacion")
+            );
+
+            btnGuardarResena.setText("Guardar cambios");
+        }
         cargarLugares();
     }
 
@@ -84,8 +102,16 @@ public class ResenaActivity extends AppCompatActivity {
                             android.R.layout.simple_spinner_dropdown_item
                     );
                     spLugares.setAdapter(adapter);
+                    if (idResena != 0) {
+                        for (int i = 0; i < lugares.size(); i++) {
+                            if (lugares.get(i).getId() == idLugarOriginal) {
+                                spLugares.setSelection(i);
+                                break;
+                            }
+                        }
+                    }
                     boolean hayLugares = !lugares.isEmpty();
-                    spLugares.setEnabled(hayLugares);
+                    spLugares.setEnabled(hayLugares && idResena == 0);
                     btnGuardarResena.setEnabled(hayLugares);
 
                     if (!hayLugares) {
@@ -144,6 +170,13 @@ public class ResenaActivity extends AppCompatActivity {
                 recomendacion,
                 System.currentTimeMillis()
         );
+
+        resena.setId(idResena);
+        if (idResena == 0) {
+            resenaDao.insertar(resena);
+        } else {
+            resenaDao.actualizar(resena);
+        }
         btnGuardarResena.setEnabled(false);
         executor.execute(() -> {
             try {

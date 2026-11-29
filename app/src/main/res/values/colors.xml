@@ -3,5 +3,8 @@
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
     <color name="skyblue">#27F5E0</color>
+    <color name="red">#F54927</color>
+    <color name="blue">#278EF5</color>
+
 
 </resources>

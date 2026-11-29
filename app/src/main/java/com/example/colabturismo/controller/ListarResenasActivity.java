@@ -1,12 +1,17 @@
 package com.example.colabturismo.controller;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
+import android.widget.EditText;
+import android.widget.LinearLayout;
 import android.widget.Spinner;
 import android.widget.TextView;
+import android.widget.Toast;
 
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
@@ -34,6 +39,9 @@ public class ListarResenasActivity extends AppCompatActivity {
 
     ResenaAdapter adapter;
 
+    Spinner spLugares;
+    ResenaDao resenaDao;
+
     private final ExecutorService executor =
             Executors.newSingleThreadExecutor();
     @Override
@@ -46,7 +54,7 @@ public class ListarResenasActivity extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
-        Spinner spLugares = findViewById(R.id.spLugares);
+        spLugares = findViewById(R.id.spLugares);
         RecyclerView rvResenas = findViewById(R.id.rvResenas);
 
         adapter = new ResenaAdapter();
@@ -55,6 +63,21 @@ public class ListarResenasActivity extends AppCompatActivity {
         rvResenas.setAdapter(adapter);
 
         AppDatabase db = AppDatabase.getInstance(this);
+
+        resenaDao = db.resenaDao();
+
+        adapter.setOnResenaListener(new ResenaAdapter.OnResenaListener() {
+
+            @Override
+            public void onEditar(Resena resena) {
+                editarResena(resena);
+            }
+
+            @Override
+            public void onEliminar(Resena resena) {
+                eliminarResena(resena);
+            }
+        });
 
         executor.execute(() -> {
             List<LugarTuristico> listaLugares =
@@ -98,6 +121,49 @@ public class ListarResenasActivity extends AppCompatActivity {
                     }
                 }
         );
+    }
+    private void editarResena(Resena resena) {
+        Intent intent = new Intent(this, ResenaActivity.class);
+
+        intent.putExtra("id_resena", resena.getId());
+        intent.putExtra("id_lugar", resena.getIdLugar());
+        intent.putExtra("comentario", resena.getComentario());
+        intent.putExtra("recomendacion", resena.getRecomendacion());
+        intent.putExtra("fecha", resena.getFecha());
+
+        startActivity(intent);
+    }
+
+    private void eliminarResena(Resena resena) {
+
+        new AlertDialog.Builder(this)
+                .setTitle("Eliminar reseña")
+                .setMessage("¿Deseas eliminar esta reseña?")
+                .setPositiveButton("Eliminar", (dialog, which) -> {
+
+                    executor.execute(() -> {
+                        resenaDao.eliminar(resena);
+                        actualizarLista("Reseña eliminada");
+                    });
+                })
+                .setNegativeButton("Cancelar", null)
+                .show();
+    }
+
+    private void actualizarLista(String mensaje) {
+
+        List<Resena> lista = resenaDao.listar();
+
+        runOnUiThread(() -> {
+            todasLasResenas = lista;
+            filtrarResenas(spLugares.getSelectedItemPosition());
+
+            Toast.makeText(
+                    this,
+                    mensaje,
+                    Toast.LENGTH_SHORT
+            ).show();
+        });
     }
 
     private void filtrarResenas(int posicion) {
