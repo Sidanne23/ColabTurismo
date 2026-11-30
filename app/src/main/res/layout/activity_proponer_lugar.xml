@@ -90,6 +90,27 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/spCategoria" />
 
+    <Button
+        android:id="@+id/btnSeleccionarFoto"
+        android:layout_width="wrap_content"
+        android:layout_height="48dp"
+        android:layout_marginTop="8dp"
+        android:backgroundTint="@color/skyblue"
+        android:text="Seleccionar fotografía"
+        android:textColor="@color/black"
+        app:layout_constraintStart_toStartOf="@id/etHorario"
+        app:layout_constraintTop_toBottomOf="@id/etHorario" />
+
+    <ImageView
+        android:id="@+id/ivFotoLugar"
+        android:layout_width="100dp"
+        android:layout_height="80dp"
+        android:layout_marginTop="8dp"
+        android:contentDescription="Fotografía seleccionada"
+        android:scaleType="centerCrop"
+        app:layout_constraintStart_toStartOf="@id/etHorario"
+        app:layout_constraintTop_toBottomOf="@id/btnSeleccionarFoto" />
+
     <CheckBox
         android:id="@+id/cbConfirmar"
         android:layout_width="wrap_content"
@@ -101,7 +122,7 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.0"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/etHorario" />
+        app:layout_constraintTop_toBottomOf="@id/ivFotoLugar" />
 
     <Button
         android:id="@+id/btnProponer"
@@ -117,35 +138,6 @@
         app:layout_constraintHorizontal_bias="0.47"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/cbConfirmar" />
-
-    <Button
-        android:id="@+id/button"
-        android:layout_width="162dp"
-        android:layout_height="47dp"
-        android:layout_marginStart="123dp"
-        android:layout_marginTop="16dp"
-        android:layout_marginEnd="126dp"
-        android:text="Editar"
-        android:backgroundTint="@color/skyblue"
-        android:textColor="@color/black"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/btnProponer" />
-
-    <Button
-        android:id="@+id/button2"
-        android:layout_width="162dp"
-        android:layout_height="47dp"
-        android:layout_marginStart="120dp"
-        android:layout_marginTop="16dp"
-        android:layout_marginEnd="129dp"
-        android:text="Eliminar"
-        android:backgroundTint="@color/skyblue"
-        android:textColor="@color/black"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.0"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/button" />
 
 
 </androidx.constraintlayout.widget.ConstraintLayout>

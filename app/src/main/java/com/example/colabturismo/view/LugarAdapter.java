@@ -1,5 +1,6 @@
 package com.example.colabturismo.view;
 
+import android.net.Uri;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -15,6 +16,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.example.colabturismo.R;
 import com.example.colabturismo.model.LugarTuristico;
 
+import java.io.File;
 import java.util.List;
 
 public class LugarAdapter extends RecyclerView.Adapter<LugarAdapter.ViewHolder> {
@@ -99,7 +101,20 @@ public class LugarAdapter extends RecyclerView.Adapter<LugarAdapter.ViewHolder> 
 
         holder.tvNombreLugar.setText(lugar.getNombre());
         holder.tvCategoriaLugar.setText(lugar.getCategoria());
-        holder.ivLugar.setImageResource(lugar.getImagen());
+        String foto = lugar.getRutaFoto();
+
+        holder.ivLugar.setImageURI(null);
+
+        if (foto != null && !foto.isEmpty()) {
+            File archivo = new File(
+                    holder.itemView.getContext().getFilesDir(),
+                    foto
+            );
+
+            holder.ivLugar.setImageURI(Uri.fromFile(archivo));
+        } else {
+            holder.ivLugar.setImageResource(lugar.getImagen());
+        }
 
         holder.itemView.setOnClickListener(v -> {
             listener.onItemClick(lugar);

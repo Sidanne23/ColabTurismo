@@ -9,7 +9,7 @@ import androidx.room.RoomDatabase;
 import androidx.room.migration.Migration;
 import androidx.sqlite.db.SupportSQLiteDatabase;
 
-@Database(entities = {LugarTuristico.class, Resena.class}, version = 3, exportSchema = false)
+@Database(entities = {LugarTuristico.class, Resena.class}, version = 4, exportSchema = false)
 public abstract class AppDatabase extends RoomDatabase {
 
     private static AppDatabase instancia;
@@ -54,6 +54,19 @@ public abstract class AppDatabase extends RoomDatabase {
                     );
                 }
             };
+
+    private static final Migration MIGRATION_3_4 =
+            new Migration(3, 4) {
+                @Override
+                public void migrate(
+                        @NonNull SupportSQLiteDatabase db
+                ) {
+                    db.execSQL(
+                            "ALTER TABLE lugares_turisticos " +
+                                    "ADD COLUMN rutaFoto TEXT"
+                    );
+                }
+            };
     public static synchronized AppDatabase getInstance(
             Context context
     ) {
@@ -63,7 +76,7 @@ public abstract class AppDatabase extends RoomDatabase {
                     AppDatabase.class,
                     "colabturismo.db"
             )
-                    .addMigrations(MIGRATION_1_2, MIGRATION_2_3)
+                    .addMigrations(MIGRATION_1_2, MIGRATION_2_3,  MIGRATION_3_4)
                     .build();
         }
         return instancia;

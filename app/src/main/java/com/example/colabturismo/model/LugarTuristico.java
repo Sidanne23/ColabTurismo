@@ -14,6 +14,7 @@ public class LugarTuristico {
     private String categoria;
     private String horario;
     private int imagen;
+    private String rutaFoto;
 
     @ColumnInfo(defaultValue = "0")
     private int calificacion;
@@ -67,5 +68,13 @@ public class LugarTuristico {
     }
 
     public String toString() {return nombre;}
+
+    public String getRutaFoto() {
+        return rutaFoto;
+    }
+
+    public void setRutaFoto(String rutaFoto) {
+        this.rutaFoto = rutaFoto;
+    }
 }
 

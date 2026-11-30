@@ -1,13 +1,17 @@
 package com.example.colabturismo.controller;
 
+import android.net.Uri;
 import android.os.Bundle;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.CheckBox;
 import android.widget.EditText;
+import android.widget.ImageView;
 import android.widget.Spinner;
 import android.widget.Toast;
 
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
@@ -19,6 +23,9 @@ import com.example.colabturismo.model.AppDatabase;
 import com.example.colabturismo.model.LugarDao;
 import com.example.colabturismo.model.LugarTuristico;
 
+import java.io.File;
+import java.io.InputStream;
+import java.nio.file.Files;
 import java.util.ArrayList;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -28,12 +35,23 @@ public class ProponerLugarActivity extends AppCompatActivity {
     EditText etNombre, etDescripcion, etDireccion, etHorario;
     Spinner spCategoria;
     CheckBox cbConfirmar;
-    Button btnProponer;
+    Button btnProponer, btnSeleccionarFoto;
+    ImageView ivFotoLugar;
+    Uri fotoSeleccionada;
 
     private LugarDao lugarDao;
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
 
-
+    private final ActivityResultLauncher<String> seleccionarFoto =
+            registerForActivityResult(
+                    new ActivityResultContracts.GetContent(),
+                    uri -> {
+                        if (uri != null) {
+                            fotoSeleccionada = uri;
+                            ivFotoLugar.setImageURI(uri);
+                        }
+                    }
+            );
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -53,6 +71,12 @@ public class ProponerLugarActivity extends AppCompatActivity {
         spCategoria = findViewById(R.id.spCategoria);
         cbConfirmar = findViewById(R.id.cbConfirmar);
         btnProponer = findViewById(R.id.btnProponer);
+        btnSeleccionarFoto = findViewById(R.id.btnSeleccionarFoto);
+        ivFotoLugar = findViewById(R.id.ivFotoLugar);
+
+        btnSeleccionarFoto.setOnClickListener(
+                v -> seleccionarFoto.launch("image/*")
+        );
 
         lugarDao = AppDatabase.getInstance(this).lugarDao();
 
@@ -113,21 +137,34 @@ public class ProponerLugarActivity extends AppCompatActivity {
                 horario,
                 android.R.drawable.ic_menu_mapmode
         );
+        Uri foto = fotoSeleccionada;
 
         btnProponer.setEnabled(false);
         executor.execute(() -> {
 
             try {
+                if (foto != null) {
+                    File archivo = new File(
+                            getFilesDir(),
+                            "foto_" + System.currentTimeMillis() + ".img"
+                    );
+
+                    try (InputStream entrada =
+                                 getContentResolver().openInputStream(foto)) {
+                        Files.copy(entrada, archivo.toPath());
+                    }
+
+                    lugar.setRutaFoto(archivo.getName());
+                }
+
                 lugarDao.insertar(lugar);
                 runOnUiThread(() -> {
-                    if (isFinishing() || isDestroyed()) {
-                        return;
-                    }
                     Toast.makeText(
                             ProponerLugarActivity.this,
                             "Lugar guardado correctamente",
-                            Toast.LENGTH_SHORT
+                            Toast.LENGTH_LONG
                     ).show();
+
                     finish();
                 });
 
