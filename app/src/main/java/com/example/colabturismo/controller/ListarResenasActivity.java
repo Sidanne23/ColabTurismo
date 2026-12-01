@@ -182,6 +182,27 @@ public class ListarResenasActivity extends AppCompatActivity {
         adapter.setResenas(filtradas);
     }
     @Override
+    protected void onResume() {
+        super.onResume();
+
+        if (spLugares.getAdapter() == null) {
+            return;
+        }
+
+        executor.execute(() -> {
+            List<Resena> lista = resenaDao.listar();
+
+            runOnUiThread(() -> {
+                if (isFinishing() || isDestroyed()) {
+                    return;
+                }
+
+                todasLasResenas = lista;
+                filtrarResenas(spLugares.getSelectedItemPosition());
+            });
+        });
+    }
+    @Override
     protected void onDestroy() {
         super.onDestroy();
         executor.shutdown();

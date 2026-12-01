@@ -5,13 +5,5 @@
         android:id="@+id/action_Show"
         android:title="Lugares"
         app:showAsAction="never"/>
-    <item
-        android:id="@+id/registro"
-        android:title="Registrar"
-        app:showAsAction="never"/>
-    <item
-        android:id="@+id/IniciarSesion"
-        android:title="Login"
-        app:showAsAction="never"/>
 
 </menu>

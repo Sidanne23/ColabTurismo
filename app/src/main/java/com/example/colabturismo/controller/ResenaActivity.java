@@ -172,15 +172,14 @@ public class ResenaActivity extends AppCompatActivity {
         );
 
         resena.setId(idResena);
-        if (idResena == 0) {
-            resenaDao.insertar(resena);
-        } else {
-            resenaDao.actualizar(resena);
-        }
         btnGuardarResena.setEnabled(false);
         executor.execute(() -> {
             try {
-                resenaDao.insertar(resena);
+                if (idResena == 0) {
+                    resenaDao.insertar(resena);
+                } else {
+                    resenaDao.actualizar(resena);
+                }
                 runOnUiThread(() -> {
                     if (isFinishing() || isDestroyed()) {
                         return;

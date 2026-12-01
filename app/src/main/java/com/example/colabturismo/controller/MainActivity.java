@@ -75,19 +75,6 @@ public class MainActivity extends AppCompatActivity {
                     CatalogoActivity.class
             );
             startActivity(intent);
-        } else if (item.getItemId() == R.id.registro) {
-            Intent intent = new Intent(
-                    MainActivity.this,
-                    RegistroActivity.class
-            );
-            startActivity(intent);
-        }
-        else if (item.getItemId() == R.id.IniciarSesion) {
-            Intent intent = new Intent(
-                    MainActivity.this,
-                    LoginActivity.class
-            );
-            startActivity(intent);
         }
 
         return super.onOptionsItemSelected(item);
